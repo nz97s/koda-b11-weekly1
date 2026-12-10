@@ -106,6 +106,8 @@ const listMenu = [
         ]
     }
   ]
+
+const readline = require('readline');
   
 
 let shoppingCart = []
@@ -145,12 +147,14 @@ async function listedMenu () {
   const selectedMenu = product[menuOps - 1]
   const quantity = Number(await askQuestion("How many do you want to order : "))
 
-  shoppingCart.push({...selectedMenu, quantity : quantity})
+  shoppingCart = [{
+    ...selectedMenu, 
+    quantity : quantity
+  }]
 
-  console.clear()
   console.log(shoppingCart)
   console.log(" ====== Your menu already added to cart ====== ")
-  const conti = await askQuestion("Need other menu? (y/n)")
+  const conti = await askQuestion("Need other menu? (y/n) ")
   if ( conti.toLowerCase() == "y") {
     await listedMenu()
   } else {  
@@ -158,7 +162,8 @@ async function listedMenu () {
 }
 
 async function cart() {
-  console.log(" ========= Your Shopping Cart  ========= ")
+ try {
+   console.log(" ========= Your Shopping Cart  ========= ")
   if (shoppingCart.length == 0) {
     console.log("\n\n.........You dont have any bills at the moment.........")
   } else {
@@ -169,15 +174,15 @@ async function cart() {
       )
       bills += shoppingCart[x].price * shoppingCart[x].quantity
     }
-    historyCart.push({
-      item : [...shoppingCart],
-      bill : bills, 
-      date : Date().toLocaleString("id-ID")})
     console.log("Your bills ===============================" +
       "Rp." + bills.toLocaleString("id-ID")
     )
     const payment = await askQuestion("Do you want to pay your bills? (y/n) : ")
     if (payment == "y") {
+        historyCart.push({
+        item : [...shoppingCart],
+        bill : bills, 
+        date : Date().toLocaleString("id-ID")})
       shoppingCart.length = 0
       console.log(" ============= Your bills successfully paid  ============= ")
       return
@@ -185,9 +190,12 @@ async function cart() {
       return
     }
   }
+ }
+ catch {
+   console.log("Failed too add menu to your cart")
+ }
 }
 
-const readline = require('readline');
 
 // Create interface
 const rl = readline.createInterface({
@@ -205,7 +213,7 @@ const menu = {
 
 // Function to display menu
 function displayMenu() {
-    console.log("======= Welcom to Fore Coffee 🍵 ======= \n")
+    console.log("======= Welcome to Fore Coffee 🍵 ======= \n")
     console.log('===== MAIN MENU =====');
     for (const [key, value] of Object.entries(menu)) {
         console.log(`${key}: ${value}`);
@@ -251,16 +259,16 @@ async function handleMenu() {
         break;
 
       case '4':
-        console.log('Thank You Using Our Fore Apps. Goodbye!👋');
+        console.log('Thank You Using Our Fore Apps. Goodbye!👋')
         running = false;
         break;
 
       default:
-        console.log('Invalid option. Please try again.');
+        console.log('Invalid option. Please try again.')
       }
 
       if (running) {
-        await askQuestion('\nPress Enter to continue...');
+        await askQuestion('\nPress Enter to continue...')
         console.clear(); // Clear console for better UX
       }
   }
