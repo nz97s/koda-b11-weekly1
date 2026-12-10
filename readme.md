@@ -1,3 +1,17 @@
+# Fore Order CLI Program
+*This is a simple command-line program build using javascript*
+This project simulate Fore Coffee app system where users can browse menu by per category and add to cart then also can simulate paymnet then this program also have view transaction history
+
+**Feature**
+- Browse menu by Category
+- Order menu by quantity
+- Add multiple product in shopping cart
+- Calculate bills
+- Simulate paymnet transaction
+- View older transaction history
+ 
+
+## FLowchart
 
 ```mermaid
 flowchart TD
@@ -57,6 +71,4 @@ flowchart TD
 
     P --> AJ[/Press Enter to continue/]
     AJ --> B
-
-
 ```
